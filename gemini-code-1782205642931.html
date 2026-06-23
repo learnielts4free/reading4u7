@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Học Tiếng Anh Tương Tác - Ms Lê Hằng English</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6C5CE7;
+            --primary-dark: #4834D4;
+            --secondary: #00CEC9;
+            --secondary-dark: #00B894;
+            --accent: #FDCB6E;
+            --correct: #2ECC71;
+            --wrong: #FF7675;
+            --card-bg: rgba(255, 255, 255, 0.98);
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(-45deg, #6C5CE7, #00CEC9, #FDCB6E, #6C5CE7);
+            background-size: 400% 400%;
+            animation: gradientBG 14s ease infinite;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .brand h2 {
+            font-size: 1.25rem;
+            color: var(--primary);
+            font-weight: 900;
+        }
+        .brand p {
+            font-size: 0.85rem;
+            color: #666;
+            font-weight: 700;
+        }
+
+        .exercise-nav {
+            display: flex;
+            gap: 6px;
+            background: #F1F5F9;
+            padding: 6px;
+            border-radius: 20px;
+        }
+
+        .nav-tab {
+            padding: 10px 18px;
+            border: none;
+            background: transparent;
+            font-weight: 900;
+            color: #475569;
+            cursor: pointer;
+            border-radius: 14px;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+        }
+
+        .nav-tab.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 0 var(--primary-dark);
+        }
+
+        .timer-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn {
+            border: none;
+            padding: 12px 20px;
+            border-radius: 16px;
+            cursor: pointer;
+            font-weight: 900;
+            font-size: 0.95rem;
+            transition: all 0.1s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-3d-secondary {
+            background: var(--secondary);
+            color: white;
+            box-shadow: 0 4px 0 #00A8A8;
+        }
+        .btn-3d-secondary:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #00A8A8;
+        }
+
+        .btn-3d-accent {
+            background: var(--accent);
+            color: #2D3748;
+            box-shadow: 0 4px 0 #D5A647;
+        }
+        .btn-3d-accent:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #D5A647;
+        }
+
+        #timer-display {
+            font-size: 1.3rem;
+            font-weight: 900;
+            background: #1A202C;
+            color: var(--accent);
+            padding: 6px 16px;
+            border-radius: 14px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .main-container {
+            display: flex;
+            flex: 1;
+            height: calc(100vh - 80px);
+        }
+
+        .split-side {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+            height: 100%;
+        }
+
+        .left-side {
+            border-right: 4px dashed rgba(255,255,255,0.4);
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .right-side {
+            background: rgba(248, 250, 252, 0.6);
+            backdrop-filter: blur(12px);
+        }
+
+        .exercise-panel {
+            display: none;
+        }
+        .exercise-panel.active {
+            display: block;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 26px;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            border: 2px solid rgba(255,255,255,0.8);
+        }
+
+        .passage-title {
+            color: var(--primary);
+            font-size: 1.25rem;
+            font-weight: 900;
+            margin-bottom: 14px;
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 6px;
+            display: inline-block;
+        }
+
+        .passage-text {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: #1A202C;
+            text-align: justify;
+            font-weight: 500;
+        }
+
+        .interactive-blank {
+            background: #FEF3C7;
+            border: 2px dashed #D97706;
+            color: #B45309;
+            padding: 2px 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 900;
+            font-size: 0.95rem;
+            display: inline-block;
+            margin: 2px 4px;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .interactive-blank.revealed {
+            background: #D1FAE5;
+            border: 2px solid var(--correct);
+            color: #065F46;
+            transform: scale(1.03);
+            box-shadow: 0 4px 10px rgba(46, 204, 113, 0.2);
+        }
+
+        .question-header {
+            font-weight: 900;
+            font-size: 1.1rem;
+            color: #1E293B;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            line-height: 1.4;
+        }
+        .badge-ex {
+            background: #EDF2F7;
+            color: #4A5568;
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 900;
+            white-space: nowrap;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .option-btn {
+            background: white;
+            border: 2px solid #E2E8F0;
+            padding: 14px 18px;
+            border-radius: 18px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1rem;
+            text-align: left;
+            box-shadow: 0 4px 0 #E2E8F0;
+            transition: all 0.1s ease;
+            color: #2D3748;
+        }
+        .option-btn:hover {
+            border-color: var(--primary);
+            background: #FAF5FF;
+        }
+        .option-btn.correct {
+            background: #E8F5E9 !important;
+            border-color: var(--correct) !important;
+            box-shadow: 0 4px 0 var(--correct) !important;
+            color: #1B5E20 !important;
+            font-weight: 900;
+        }
+        .option-btn.wrong {
+            background: #FFEBEE !important;
+            border-color: var(--wrong) !important;
+            box-shadow: 0 4px 0 var(--wrong) !important;
+            color: #B71C1C !important;
+        }
+
+        .explanation {
+            display: none;
+            margin-top: 14px;
+            padding: 14px;
+            background: #FFFDE7;
+            border-radius: 14px;
+            border-left: 5px solid var(--accent);
+            font-size: 0.95rem;
+            color: #744210;
+            font-weight: 700;
+            line-height: 1.6;
+        }
+
+        #result-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(26, 32, 44, 0.65);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(6px);
+        }
+        .modal-content {
+            background: white;
+            padding: 36px;
+            border-radius: 28px;
+            max-width: 520px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+            border: 4px solid var(--primary);
+            transform: scale(0.9);
+            animation: modalPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes modalPop {
+            to { transform: scale(1); }
+        }
+
+        #canvas-confetti {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas-confetti"></canvas>
+
+    <header>
+        <div class="brand">
+            <h2>Ms Lê Hằng English 🎯</h2>
+            <p>Hệ thống trắc nghiệm tương tác dữ liệu độc lập</p>
+        </div>
+
+        <div class="exercise-nav">
+            <button class="nav-tab active" onclick="switchExercise('13')">Exercise 13</button>
+            <button class="nav-tab" onclick="switchExercise('14')">Exercise 14</button>
+            <button class="nav-tab" onclick="switchExercise('15')">Exercise 15</button>
+            <button class="nav-tab" onclick="switchExercise('16')">Exercise 16</button>
+        </div>
+
+        <div class="timer-container">
+            <button class="btn btn-3d-accent" id="btn-timer-toggle" onclick="toggleTimer()">BẮT ĐẦU TÍNH GIỜ</button>
+            <div id="timer-display">15:00</div>
+        </div>
+        <div>
+            <button class="btn btn-3d-secondary" onclick="submitExam()">NỘP BÀI HỆ THỐNG 🚀</button>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- BÊN TRÁI: ĐOẠN VĂN GỐC CHỨA Ô TRỐNG ẨN ĐÁP ÁN -->
+        <div class="split-side left-side">
+            
+            <!-- EXERCISE 13 -->
+            <div id="left-panel-13" class="exercise-panel active">
+                <div class="card">
+                    <h3 class="passage-title">❶ Explore Music & Art in English!</h3>
+                    <p class="passage-text">
+                        Do you love music and art? Join our class and discover a world of creativity! Learn to talk about your favorite songs, <span class="interactive-blank" data-ans="musical instruments" onclick="revealInlineBlank(this)">[ (1) ? ]</span>, and artists. Our fun lessons are <span class="interactive-blank" data-ans="different from" onclick="revealInlineBlank(this)">[ (2) ? ]</span> boring textbooks, focusing on real conversations. You'll find it <span class="interactive-blank" data-ans="interesting" onclick="revealInlineBlank(this)">[ (3) ? ]</span> to share your ideas and understand others. Improve your English skills <span class="interactive-blank" data-ans="in" onclick="revealInlineBlank(this)">[ (4) ? ]</span> a supportive and exciting environment. Sign up today and let your creativity shine!
+                    </p>
+                </div>
+                <div class="card">
+                    <h3 class="passage-title">❷ Get Ready for Our School Music Festival!</h3>
+                    <p class="passage-text">
+                        Hello, English learners! Are you excited for some fun? Our school is <span class="interactive-blank" data-ans="holding" onclick="revealInlineBlank(this)">[ (1) ? ]</span> a special music festival very soon! Come and enjoy great songs, <span class="interactive-blank" data-ans="dance" onclick="revealInlineBlank(this)">[ (2) ? ]</span> with your friends, and make new ones. You can hear many kinds of music, like pop, rock, and folk. It’s <span class="interactive-blank" data-ans="an" onclick="revealInlineBlank(this)">[ (3) ? ]</span> amazing chance to practice your English while having a good time! The festival is <span class="interactive-blank" data-ans="on" onclick="revealInlineBlank(this)">[ (4) ? ]</span> Saturday, May 10th, from 2 PM to 6 PM. Join us in the school yard for a memorable afternoon. Don't miss this exciting event! See you there!<br>
+                        <span style="font-size:0.85rem; color:#718096; font-weight:700;">Zalo 0793833272 (Fb: Gia Sư Tại Huế)</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- EXERCISE 14 -->
+            <div id="left-panel-14" class="exercise-panel">
+                <div class="card">
+                    <h3 class="passage-title">❶ Pavement Artists in London</h3>
+                    <p class="passage-text">
+                        Artists who draw pictures on the pavement with chalk <span class="interactive-blank" data-ans="used to" onclick="revealInlineBlank(this)">[ (1) ? ]</span> be a common <span class="interactive-blank" data-ans="sight" onclick="revealInlineBlank(this)">[ (2) ? ]</span> in London, but there are only a few left now. Sometimes the pictures are very good. This is proved by the fact that one of the artists’ favourite tricks is to draw a five-pound note and see a lot of people trying to pick it up. The police usually <span class="interactive-blank" data-ans="treat" onclick="revealInlineBlank(this)">[ (3) ? ]</span> pavement artists kindly and there is nothing in the law against drawing on the pavement <span class="interactive-blank" data-ans="unless" onclick="revealInlineBlank(this)">[ (4) ? ]</span> the artist is so good that he gets a large <span class="interactive-blank" data-ans="crowd" onclick="revealInlineBlank(this)">[ (5) ? ]</span> around him and this prevents other people <span class="interactive-blank" data-ans="from" onclick="revealInlineBlank(this)">[ (6) ? ]</span> passing freely along the street.
+                    </p>
+                </div>
+                <div class="card">
+                    <h3 class="passage-title">❷ Importance of Art</h3>
+                    <p class="passage-text">
+                        Art comes in many different forms which include audios, visuals and more.<br>
+                        We often consume a lot of <span class="interactive-blank" data-ans="audio" onclick="revealInlineBlank(this)">[ (1) ? ]</span> arts in the form of music, songs and more. They help us <span class="interactive-blank" data-ans="relax" onclick="revealInlineBlank(this)">[ (2) ? ]</span> our minds, motivate us <span class="interactive-blank" data-ans="and" onclick="revealInlineBlank(this)">[ (3) ? ]</span> strengthen our emotions. Poetries are audio arts that help the author express their <span class="interactive-blank" data-ans="feelings" onclick="revealInlineBlank(this)">[ (4) ? ]</span> in writings.<br>
+                        Being different <span class="interactive-blank" data-ans="from" onclick="revealInlineBlank(this)">[ (5) ? ]</span> audio arts, visual arts are in the form of painting, photography, movies and more. They help artists communicate with the viewer. They also allow the viewer to interpret the art in their own way. Thus, they invoke a variety of emotions among us.<br>
+                        In short, art is essential for humankind. Our lives will be dull and <span class="interactive-blank" data-ans="boring" onclick="revealInlineBlank(this)">[ (6) ? ]</span> without art.
+                    </p>
+                </div>
+            </div>
+
+            <!-- EXERCISE 15 -->
+            <div id="left-panel-15" class="exercise-panel">
+                <div class="card">
+                    <h3 class="passage-title">❶ School of Rock</h3>
+                    <p class="passage-text">
+                        Have you ever seen the film School of Rock? It's about a rock musician who became a teacher. The film is based on a real music school which is run by Paul Green. Paul Green started the first School of Rock in 1998 in Philadelphia in the USA. He gave students rock music lessons after school, but he wanted to do more. Now he gives them the chance to play in rock concerts. "Some of our students have never played in front of a real <strong>audience</strong> before. We teach them how to do <strong>it</strong>." he says. He has already taught hundreds of young people to be rock performers, and now there are 30 schools of rock in different towns in the USA.
+                    </p>
+                </div>
+                <div class="card">
+                    <h3 class="passage-title">❷ WATER PUPPETRY</h3>
+                    <p class="passage-text">
+                        Vietnamese water puppetry is a unique folk art. It's said that ‘Not watching a performance of water puppetry means not visiting Vietnam yet.' That's why water puppetry is a must-see show for tourists in Vietnam. Watching this show can help you escape from your busy life and refresh your minds with unforgettable moments.<br><br>
+                        During the shows, you can only see the puppets and a small folk orchestra of about 7 people; the puppeteers stand behind a curtained backdrop in a pool. All puppets are made of fig wood which goes along well with water. Then they are carved and painted. The themes of the shows are very familiar to Vietnamese people. <strong>They</strong> focus on the daily life of farmers and common aspects of Vietnamese spiritual life.<br><br>
+                        Vietnamese water puppetry has been introduced to many countries all over the world and received much love from audiences. Foreigners don't understand Vietnamese, but they enjoy the shows because the puppets clearly demonstrate Vietnamese life and culture through their actions. Thang Long Water Puppet Theatre on Dinh Tien Hoang Street near Hoan Kiem Lake is the most popular theatre for water puppetry.
+                    </p>
+                </div>
+            </div>
+
+            <!-- EXERCISE 16 -->
+            <div id="left-panel-16" class="exercise-panel">
+                <div class="card">
+                    <h3 class="passage-title">❶ Visual Arts & Fine Arts</h3>
+                    <p class="passage-text">
+                        We call lots of things art today. <span class="interactive-blank" data-ans="B" onclick="revealInlineBlank(this)">[ (1) ]</span> Paintings, sculptures, and architecture have long been the major visual arts in Europe and North America. Today, we include photography, furniture, pottery, jewelry, and many other arts and crafts among the visual arts.<br><br>
+                        Sometimes we speak of the fine arts—other kinds of expression <span class="interactive-blank" data-ans="D" onclick="revealInlineBlank(this)">[ (2) ]</span> This broader category includes literature, music, and dance, <span class="interactive-blank" data-ans="A" onclick="revealInlineBlank(this)">[ (3) ]</span><br><br>
+                        <span class="interactive-blank" data-ans="C" onclick="revealInlineBlank(this)">[ (4) ]</span> It shows how many different forms art can take, appealing to our senses in various ways.
+                    </p>
+                </div>
+                <div class="card">
+                    <h3 class="passage-title">❷ Elvis Presley</h3>
+                    <p class="passage-text">
+                        Do you love rock and roll music? <span class="interactive-blank" data-ans="B" onclick="revealInlineBlank(this)">[ (1) ]</span> Elvis was born in Mississippi, but he was raised in Memphis, Tennessee. He liked to sing growing up but never really did much of it. <span class="interactive-blank" data-ans="D" onclick="revealInlineBlank(this)">[ (2) ]</span><br><br>
+                        One day in 1953, Elvis went to the Sun Record Company. He wanted to record a song for his mother. <span class="interactive-blank" data-ans="A" onclick="revealInlineBlank(this)">[ (3) ]</span> He offered a recording contract to Elvis. Fans across the country loved his singing as well. Another company named RCA signed a recording contract with Elvis. <span class="interactive-blank" data-ans="C" onclick="revealInlineBlank(this)">[ (4) ]</span> He was the world’s most famous entertainer of his time.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- BÊN PHẢI: HỆ THỐNG CÂU HỎI TRẮC NGHIỆM -->
+        <div class="split-side right-side" id="right-questions-viewport">
+            <!-- Render tự động bởi Javascript bên dưới -->
+        </div>
+    </div>
+
+    <!-- MODAL HIỂN THỊ KẾT QUẢ TỔNG HỢP -->
+    <div id="result-modal">
+        <div class="modal-content">
+            <h2 style="color: var(--primary); font-weight:900; margin-bottom: 12px;">🎉 KẾT QUẢ BÀI LÀM HỆ THỐNG 🎉</h2>
+            <h1 id="modal-score" style="font-size: 3.5rem; color: var(--secondary-dark); margin-bottom: 12px;">0/0</h1>
+            <p id="modal-eval" style="font-weight:700; font-size:1.05rem; color:#475569; margin-bottom:24px; line-height:1.5;"></p>
+            <button class="btn btn-3d-secondary" onclick="closeResultModal()">Xem lại lỗi sai của em</button>
+        </div>
+    </div>
+
+    <script>
+        const dbQuestions = {
+            "13": [
+                { id:"13_1", ex:"Ex 13 ❶", q:"Question 1:", opts:["books","musical instruments","foods","clothes"], correct:"musical instruments", exp:"Dựa vào ngữ cảnh liệt kê về nghệ thuật âm nhạc đứng cùng nhóm với 'songs' (bài hát) và 'artists' (nghệ sĩ)." },
+                { id:"13_2", ex:"Ex 13 ❶", q:"Question 2:", opts:["same as","different from","similar to","good for"], correct:"different from", exp:"Cấu trúc 'different from' mang ý nghĩa đối lập: những bài học vui nhộn thì KHÁC BIỆT hoàn toàn so với sách giáo khoa nhàm chán." },
+                { id:"13_3", ex:"Ex 13 ❶", q:"Question 3:", opts:["interest","interested","interestingly","interesting"], correct:"interesting", exp:"Cấu trúc ngữ pháp: find + it + Tính từ (chỉ tính chất vật) + to V. Do đó chọn 'interesting'." },
+                { id:"13_4", ex:"Ex 13 ❶", q:"Question 4:", opts:["in","on","at","by"], correct:"in", exp:"Đi với danh từ môi trường tạo thành cụm giới từ cố định: 'in a supportive and exciting environment' (trong một môi trường...)." },
+                { id:"13_5", ex:"Ex 13 ❷", q:"Question 1:", opts:["planning","holding","doing","seeing"], correct:"holding", exp:"Sự kết hợp từ tự nhiên (Collocation): 'holding a festival' mang ý nghĩa tổ chức một sự kiện/lễ hội âm nhạc." },
+                { id:"13_6", ex:"Ex 13 ❷", q:"Question 2:", opts:["dance","danced","to dance","dancing"], correct:"dance", exp:"Cấu trúc song hành đẳng lập liệt kê các động từ nguyên mẫu đi sau động từ khiếm khuyết 'come and...': enjoy, dance, and make." },
+                { id:"13_7", ex:"Ex 13 ❷", q:"Question 3:", opts:["a","an","the","x"], correct:"an", exp:"Mạo từ bất định đứng trước tính từ 'amazing' bắt đầu bằng một nguyên âm âm /æ/." },
+                { id:"13_8", ex:"Ex 13 ❷", q:"Question 4:", opts:["in","at","on","by"], correct:"on", exp:"Giới từ chỉ thời gian đi kèm trước các thứ trong tuần hoặc ngày tháng cụ thể trong năm: 'on Saturday'." }
+            ],
+            "14": [
+                { id:"14_1", ex:"Ex 14 ❶", q:"Question 1:", opts:["use to","used to","are","did"], correct:"used to", exp:"Cấu trúc diễn tả một thói quen hoặc trạng thái từng phổ biến trong quá khứ nay không còn nữa: 'used to be' (từng là)." },
+                { id:"14_2", ex:"Ex 14 ❶", q:"Question 2:", opts:["sight","view","show","thing"], correct:"sight", exp:"Cụm từ cố định danh từ: 'a common sight' có ý nghĩa là một hình ảnh quen thuộc, cảnh tượng phổ biến." },
+                { id:"14_3", ex:"Ex 14 ❶", q:"Question 3:", opts:["help","treat","stop","find"], correct:"treat", exp:"Động từ chỉ thái độ hành vi: 'treat someone kindly' (đối xử một cách tử tế, tử tế với các họa sĩ đường phố)." },
+                { id:"14_4", ex:"Ex 14 ❶", q:"Question 4:", opts:["if","because","unless","when"], correct:"unless", exp:"Liên từ điều kiện loại trừ: 'unless' (trừ khi), luật pháp không cấm vẽ lên vỉa hè trừ khi họa sĩ đó thu hút đám đông quá lớn gây cản trở." },
+                { id:"14_5", ex:"Ex 14 ❶", q:"Question 5:", opts:["group","collection","crowd","team"], correct:"crowd", exp:"Danh từ tập hợp chỉ một đám đông người tụ tập công cộng ngoài đường phố xem biểu diễn nghệ thuật." },
+                { id:"14_6", ex:"Ex 14 ❶", q:"Question 6:", opts:["for","from","to","with"], correct:"from", exp:"Cấu trúc đi với giới từ cố định: prevent someone/something FROM doing something (ngăn cản ai đó làm việc gì)." },
+                { id:"14_7", ex:"Ex 14 ❷", q:"Question 1:", opts:["audio","visual","poetic","musical"], correct:"audio", exp:"Câu tiếp theo ghi rõ 'in the form of music, songs', đây đều là các loại hình thuộc nghệ thuật âm thanh (audio arts)." },
+                { id:"14_8", ex:"Ex 14 ❷", q:"Question 2:", opts:["relaxes","relaxing","relax","relaxed"], correct:"relax", exp:"Cấu trúc ngữ pháp đi với động từ help: help someone + V nguyên mẫu (hoặc to V). Ở đây dùng bare infinitive 'relax'." },
+                { id:"14_9", ex:"Ex 14 ❷", q:"Question 3:", opts:["and","but","so","for"], correct:"and", exp:"Liên từ mang tính chất thêm vào và nối các vế đồng đẳng mang nghĩa tích cực: thư giãn tâm trí, thúc đẩy VÀ tăng cường cảm xúc." },
+                { id:"14_10", ex:"Ex 14 ❷", q:"Question 4:", opts:["house","beauty","appearance","feelings"], correct:"feelings", exp:"Thơ ca giúp các tác giả bộc lộ tâm tư, tình cảm và cảm xúc cá nhân ('feelings') vào trong từng nét chữ bản viết." },
+                { id:"14_11", ex:"Ex 14 ❷", q:"Question 5:", opts:["as","from","same","like"], correct:"from", exp:"Cấu trúc tính từ đi kèm giới từ: 'Being different from...' (Khác biệt hoàn toàn so với nghệ thuật âm thanh...)." },
+                { id:"14_12", ex:"Ex 14 ❷", q:"Question 6:", opts:["boring","happy","interesting","exciting"], correct:"boring", exp:"Tính từ mang nghĩa tiêu cực đồng đẳng đứng sau liên từ 'and' kết nối với từ 'dull' (tẻ nhạt) -> 'dull and boring' (tẻ nhạt và nhàm chán)." }
+            ],
+            "15": [
+                { id:"15_1", ex:"Ex 15 ❶", q:"Question 1: What can be the best title for the passage?", opts:["The Story of Paul Green","How to Be a Rock Star","School of Rock: A Special Music School","Film Making in Philadelphia"], correct:"School of Rock: A Special Music School", exp:"Bài đọc chủ yếu giới thiệu về nguồn gốc thành lập và phương pháp hoạt động thực tế của ngôi trường dạy nhạc rock đặc biệt này." },
+                { id:"15_2", ex:"Ex 15 ❶", q:"Question 2: The word 'audience' in line 4 is closest in meaning to __________", opts:["teachers","students","people who watch a show","musicians"], correct:"people who watch a show", exp:"'Audience' có nghĩa là khán giả, đồng nghĩa trực tiếp với cụm định nghĩa 'people who watch a show' (những người xem một buổi biểu diễn)." },
+                { id:"15_3", ex:"Ex 15 ❶", q:"Question 3: The word 'it' in line 5 refers to _________.", opts:["playing in rock concerts","teaching students","starting a school","being a teacher"], correct:"playing in rock concerts", exp:"Từ 'it' thay thế cho hành động thực hiện ngay phía trước: 'play in rock concerts' (biểu diễn trực tiếp tại các buổi hòa nhạc rock)." },
+                { id:"15_4", ex:"Ex 15 ❶", q:"Question 4: Which of the following is NOT true according to the passage?", opts:["The film School of Rock is about a rock musician.","Paul Green's first School of Rock was in Philadelphia.","Students at the School of Rock only learn music after school.","There are more than 20 Schools of Rock in the USA now."], correct:"Students at the School of Rock only learn music after school.", exp:"Thông tin này sai vì học sinh không chỉ học nhạc sau giờ học bình thường mà họ còn được trao cơ hội lớn để biểu diễn thực tế tại các concert." },
+                { id:"15_5", ex:"Ex 15 ❶", q:"Question 5: What do students at the School of Rock learn to do besides music lessons?", opts:["How to play in rock concerts","How to become teachers","How to make films","How to start their own schools"], correct:"How to play in rock concerts", exp:"Dẫn chứng trực tiếp nằm ở đoạn văn: 'Now he gives them the chance to play in rock concerts... We teach them how to do it'." },
+                { id:"15_6", ex:"Ex 15 ❷", q:"Question 1: You can ________ by watching water puppet shows.", opts:["escape from your busy life","refresh your minds","be good at swimming","Both A & B are correct."], correct:"Both A & B are correct.", exp:"Dẫn chứng nằm ở cuối đoạn 1: 'Watching this show can help you escape from your busy life and refresh your minds'." },
+                { id:"15_7", ex:"Ex 15 ❷", q:"Question 2: There are about ________ in the orchestra.", opts:["4 musical instruments","7 people","9 strings","None are correct."], correct:"7 people", exp:"Dẫn chứng trực tiếp từ đoạn số 2: '...and a small folk orchestra of about 7 people'." },
+                { id:"15_8", ex:"Ex 15 ❷", q:"Question 3: 'They' in paragraph 2 refers to ________.", opts:["The themes of the shows","Vietnamese people","the puppeteers","water puppetry"], correct:"The themes of the shows", exp:"Đại từ số nhiều 'They' đứng đầu câu làm chủ ngữ thay thế trực tiếp cho danh từ số nhiều ở câu trước đó: 'The themes of the shows'." },
+                { id:"15_9", ex:"Ex 15 ❷", q:"Question 4: ________ is the material to make all puppets.", opts:["Fig wood","Stones","Water","None are correct."], correct:"Fig wood", exp:"Dẫn chứng trực tiếp từ văn bản: 'All puppets are made of fig wood which goes along well with water'." }
+            ],
+            "16": [
+                { id:"16_1", ex:"Ex 16 ❶", q:"Blank (1) tương ứng với cụm từ nào?", opts:["A. in addition to the visual arts","B. We use the term visual arts to describe the arts we can see.","C. This highlights the wide range of artistic expression.","D. which appeal to our sense of beauty and form."], correct:"B. We use the term visual arts to describe the arts we can see.", exp:"Câu B mang tính định nghĩa giải thích thuật ngữ 'visual arts' phù hợp đứng liền sau câu 'We call lots of things art today'." },
+                { id:"16_2", ex:"Ex 16 ❶", q:"Blank (2) tương ứng với cụm từ nào?", opts:["A. in addition to the visual arts","B. We use the term visual arts to describe the arts we can see.","C. This highlights the wide range of artistic expression.","D. which appeal to our sense of beauty and form."], correct:"D. which appeal to our sense of beauty and form.", exp:"Mệnh đề quan hệ 'which' bổ nghĩa trực tiếp giải thích tính chất cho cụm từ nghệ thuật tinh vi 'fine arts'." },
+                { id:"16_3", ex:"Ex 16 ❶", q:"Blank (3) tương ứng với cụm từ nào?", opts:["A. in addition to the visual arts","B. We use the term visual arts to describe the arts we can see.","C. This highlights the wide range of artistic expression.","D. which appeal to our sense of beauty and form."], correct:"A. in addition to the visual arts", exp:"Cụm từ mang ý nghĩa bổ sung 'bên cạnh những loại hình nghệ thuật thị giác sẵn có' đặt ở cuối để khép lại đoạn." },
+                { id:"16_4", ex:"Ex 16 ❶", q:"Blank (4) tương ứng với cụm từ nào?", opts:["A. in addition to the visual arts","B. We use the term visual arts to describe the arts we can see.","C. This highlights the wide range of artistic expression.","D. which appeal to our sense of beauty and form."], correct:"C. This highlights the wide range of artistic expression.", exp:"Câu C đóng vai trò đúc kết tổng hòa lại cho toàn bộ văn bản về sự phong phú đa dạng của các biểu đạt nghệ thuật." },
+                { id:"16_5", ex:"Ex 16 ❷", q:"Blank (1) tương ứng với cụm từ nào?", opts:["A. The president of the company heard Elvis sing, and he was impressed.","B. A man named Elvis Presley helped create this kind of music.","C. By 1959, he had sold 21 million records.","D. When he graduated from high school, he got a job driving a truck."], correct:"B. A man named Elvis Presley helped create this kind of music.", exp:"Câu B đưa ra nhân vật chủ đạo Elvis Presley ngay sau câu hỏi giới thiệu về tình yêu âm nhạc rock and roll." },
+                { id:"16_6", ex:"Ex 16 ❷", q:"Blank (2) tương ứng với cụm từ nào?", opts:["A. The president of the company heard Elvis sing, and he was impressed.","B. A man named Elvis Presley helped create this kind of music.","C. By 1959, he had sold 21 million records.","D. When he graduated from high school, he got a job driving a truck."], correct:"D. When he graduated from high school, he got a job driving a truck.", exp:"Liên kết mạch logic thời gian: Sau khi tốt nghiệp trung học, anh ấy đã nhận công việc lái xe tải kiếm sống." },
+                { id:"16_7", ex:"Ex 16 ❷", q:"Blank (3) tương ứng với cụm từ nào?", opts:["A. The president of the company heard Elvis sing, and he was impressed.","B. A man named Elvis Presley helped create this kind of music.","C. By 1959, he had sold 21 million records.","D. When he graduated from high school, he got a job driving a truck."], correct:"A. The president of the company heard Elvis sing, and he was impressed.", exp:"Phù hợp chuỗi hành động: Elvis đến phòng thu âm cho mẹ, chủ tịch công ty đã nghe thấy và bị ấn tượng mạnh." },
+                { id:"16_8", ex:"Ex 16 ❷", q:"Blank (4) tương ứng với cụm từ nào?", opts:["A. The president of the company heard Elvis sing, and he was impressed.","B. A man named Elvis Presley helped create this kind of music.","C. By 1959, he had sold 21 million records.","D. When he graduated from high school, he got a job driving a truck."], correct:"C. By 1959, he had sold 21 million records.", exp:"Đưa ra một số liệu thống kê chứng minh cho sự thành công vang dội: Tính đến năm 1959, ông đã bán được 21 triệu đĩa hát." }
+            ]
+        };
+
+        let currentActiveChặng = "13";
+        let userPickedAnswers = {};
+
+        function shuffleOptions(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function switchExercise(chặngNum) {
+            currentActiveChặng = chặngNum;
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.textContent.includes(chặngNum)) tab.classList.add('active');
+            });
+
+            document.querySelectorAll('.left-side .exercise-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            document.getElementById(`left-panel-${chặngNum}`).classList.add('active');
+
+            renderQuestionsForChặng(chặngNum);
+        }
+
+        function renderQuestionsForChặng(chặngNum) {
+            const viewport = document.getElementById('right-questions-viewport');
+            viewport.innerHTML = "";
+
+            const listQ = dbQuestions[chặngNum];
+            if(!listQ) return;
+
+            listQ.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card';
+
+                const randomized = shuffleOptions([...item.opts]);
+                let optsHTML = "";
+                randomized.forEach(o => {
+                    let extraClass = "";
+                    let isDisable = "";
+                    if (userPickedAnswers[item.id]) {
+                        isDisable = "style='pointer-events: none;'";
+                        if (o === item.correct) extraClass = "correct";
+                        else if (o === userPickedAnswers[item.id].selected) extraClass = "wrong";
+                    }
+                    optsHTML += `<button class="option-btn ${extraClass}" ${isDisable} onclick="evaluateUserClick(this, '${o}', '${item.correct}', '${item.id}')">${o}</button>`;
+                });
+
+                let expVisible = userPickedAnswers[item.id] ? "style='display:block;'" : "";
+
+                card.innerHTML = `
+                    <div class="question-block" id="block-${item.id}">
+                        <div class="question-header">
+                            <span class="badge-ex">${item.ex}</span>
+                            <span>${item.q}</span>
+                        </div>
+                        <div class="options-grid">${optsHTML}</div>
+                        <div class="explanation" id="exp-box-${item.id}" ${expVisible}>
+                            <strong>👩‍🏫 LỜI GIẢI CHI TIẾT:</strong> ${item.exp}
+                        </div>
+                    </div>
+                `;
+                viewport.appendChild(card);
+            });
+        }
+
+        function revealInlineBlank(el) {
+            if (el.classList.contains('revealed')) return;
+            el.textContent = " " + el.getAttribute('data-ans') + " ";
+            el.classList.add('revealed');
+            triggerSynthesizedSound('correct');
+        }
+
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function triggerSynthesizedSound(status) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (status === 'correct') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+                osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.08);
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.3);
+            } else {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.25);
+            }
+        }
+
+        function executeConfettiBurst() {
+            const canvas = document.getElementById('canvas-confetti');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            let elements = [];
+            for (let i = 0; i < 45; i++) {
+                elements.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    size: Math.random() * 6 + 6,
+                    color: `hsl(${Math.random() * 360}, 90%, 65%)`
+                });
+            }
+            function anim() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                let alive = false;
+                elements.forEach(p => {
+                    p.y += 6;
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(p.x, p.y, p.size, p.size);
+                    if (p.y < canvas.height) alive = true;
+                });
+                if (alive) requestAnimationFrame(anim);
+            }
+            anim();
+        }
+
+        function evaluateUserClick(btn, selectedOption, correctOption, qId) {
+            const block = document.getElementById(`block-${qId}`);
+            const siblingBtns = block.querySelectorAll('.option-btn');
+            const expBox = document.getElementById(`exp-box-${qId}`);
+
+            siblingBtns.forEach(b => b.style.pointerEvents = 'none');
+            let isRight = (selectedOption === correctOption);
+            userPickedAnswers[qId] = { selected: selectedOption, isCorrect: isRight };
+
+            if (isRight) {
+                btn.classList.add('correct');
+                triggerSynthesizedSound('correct');
+                executeConfettiBurst();
+
+                document.querySelectorAll(`#left-panel-${currentActiveChặng} .interactive-blank`).forEach(blank => {
+                    let textClean = selectedOption.replace(/^[A-D]\.\s*/, "").trim().toLowerCase();
+                    let ansClean = blank.getAttribute('data-ans').trim().toLowerCase();
+                    if(ansClean === textClean || textClean.includes(ansClean)) {
+                        blank.textContent = " " + blank.getAttribute('data-ans') + " ";
+                        blank.classList.add('revealed');
+                    }
+                });
+            } else {
+                btn.classList.add('wrong');
+                triggerSynthesizedSound('wrong');
+                siblingBtns.forEach(b => {
+                    if (b.textContent.trim() === correctOption) b.classList.add('correct');
+                });
+            }
+            expBox.style.display = 'block';
+        }
+
+        let secondsLeft = 900;
+        let countdownTimer = null;
+        let isTimerActive = false;
+
+        function toggleTimer() {
+            const btn = document.getElementById('btn-timer-toggle');
+            if (!isTimerActive) {
+                isTimerActive = true;
+                btn.textContent = "TẠM DỪNG THỜI GIAN";
+                countdownTimer = setInterval(() => {
+                    secondsLeft--;
+                    let min = Math.floor(secondsLeft / 60);
+                    let sec = secondsLeft % 60;
+                    document.getElementById('timer-display').textContent = `${min < 10 ? '0'+min : min}:${sec < 10 ? '0'+sec : sec}`;
+                    if (secondsLeft <= 0) {
+                        clearInterval(countdownTimer);
+                        submitExam();
+                    }
+                }, 1000);
+            } else {
+                isTimerActive = false;
+                btn.textContent = "TIẾP TỤC LÀM BÀI";
+                clearInterval(countdownTimer);
+            }
+        }
+
+        function submitExam() {
+            clearInterval(countdownTimer);
+            let totalRequired = 0;
+            let finalScore = 0;
+
+            for (let path in dbQuestions) {
+                totalRequired += dbQuestions[path].length;
+            }
+            for (let qId in userPickedAnswers) {
+                if (userPickedAnswers[qId].isCorrect === true) finalScore++;
+            }
+
+            document.getElementById('modal-score').textContent = `${finalScore}/${totalRequired}`;
+            let rating = finalScore / totalRequired >= 0.85 ? "Tuyệt vời! Em đã hoàn thành xuất sắc bài trắc nghiệm về chủ đề Music & Art." : "Em hãy rà soát lại các câu trả lời chưa đúng dựa vào ô Lời giải chi tiết nhé.";
+            document.getElementById('modal-eval').textContent = rating;
+            document.getElementById('result-modal').style.display = 'flex';
+        }
+
+        function closeResultModal() {
+            document.getElementById('result-modal').style.display = 'none';
+        }
+
+        window.onload = function() {
+            renderQuestionsForChặng("13");
+        };
+    </script>
+</body>
+</html>
